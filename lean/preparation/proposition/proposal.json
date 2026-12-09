@@ -1,0 +1,110 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a composition $\\alpha=(a_1,\\ldots,a_\\ell)$ with $a_1,a_\\ell\\ge 2$, let $C_\\alpha$ be the caterpillar formed from a path on $\\ell$ vertices by attaching $a_i-1$ leaves to its $i$th vertex.",
+      "id": "composition_vertices",
+      "lean_fragment": "abbrev BinghamRemark311.Vertex {l : ℕ} (a : BinghamRemark311.Parts l) :=\n  (i : Fin l) × Fin (a i).val",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the caterpillar formed from a path on $\\ell$ vertices by attaching $a_i-1$ leaves to its $i$th vertex",
+      "id": "caterpillar_adjacency",
+      "lean_fragment": "(u.1 = v.1 ∧ u.2.val = 0 ∧ v.2.val ≠ 0) ∨\n  (u.2.val = 0 ∧ v.2.val = 0 ∧ u.1.val + 1 = v.1.val)\n\ndef BinghamRemark311.caterpillar {l : ℕ} (a : BinghamRemark311.Parts l) :\n    SimpleGraph (BinghamRemark311.Vertex a) :=\n  SimpleGraph.fromRel (BinghamRemark311.edgeRel a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_k(G;q)=\\sum_{\\substack{c\\colon V(G)\\to\\{0,\\ldots,k-1\\}\\\\ c\\ \\mathrm{proper}}} q^{\\sum_{v\\in V(G)}c(v)}.",
+      "id": "ordinary_specialization",
+      "lean_fragment": "Polynomial ℤ :=\n  ∑ c : G.Coloring (Fin k), Polynomial.X ^ (∑ v : V, (c v).val)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every positive integer $j$, set $\\alpha_j=(5,j,j,4,3)$ and $\\beta_j=(4,j,j,5,3)$. Do both of the following comparisons hold for every $j$?",
+      "id": "positive_parameter_and_families",
+      "lean_fragment": "def BinghamRemark311.alpha (j : ℕ+) : BinghamRemark311.Parts 5 :=\n  fun i => if i.val = 0 then 5 else if i.val = 1 then j else\n    if i.val = 2 then j else if i.val = 3 then 4 else 3\n\ndef BinghamRemark311.beta (j : ℕ+) : BinghamRemark311.Parts 5 :=\n  fun i => if i.val = 0 then 4 else if i.val = 1 then j else\n    if i.val = 2 then j else if i.val = 3 then 5 else 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_2(C_{\\alpha_j};q)\\ne P_2(C_{\\beta_j};q)",
+      "id": "second_specialization_inequality",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ j : ℕ+,\n    ps (caterpillar (alpha j)) 2 ≠ ps (caterpillar (beta j)) 2 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "P_3(C_{\\alpha_j};q)=P_3(C_{\\beta_j};q)",
+      "id": "third_specialization_equality",
+      "lean_fragment": "∀ j : ℕ+,\n    ps (caterpillar (alpha j)) 2 ≠ ps (caterpillar (beta j)) 2 ∧\n    ps (caterpillar (alpha j)) 3 = ps (caterpillar (beta j)) 3",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0822777df9e573c6ee8fee6f53797569b1ee2a0e",
+  "reading": {
+    "en": {
+      "contribution": "The families realize the same two polynomial comparisons at each order 2j+12, including the first case with two leafless interior spine vertices.",
+      "credit": "Aram Bingham, Kyle Celano, Patricia Commins, Rosa Orellana, Jianping Pan, and Mary Claire Simone posed the question and reported checks through j=7 in arXiv:2610.31785v1. TrureTuring's BinghamCaterpillarPs3Family.result proves both comparisons for every positive j.",
+      "motivation": "Remark 3.11 asks whether two explicit five-spine caterpillars have different second and identical third ordinary principal specializations for every positive parameter.",
+      "statement": "For a composition $\\alpha=(a_1,\\ldots,a_\\ell)$ with $a_1,a_\\ell\\ge 2$, let $C_\\alpha$ be the caterpillar formed from a path on $\\ell$ vertices by attaching $a_i-1$ leaves to its $i$th vertex. For a finite simple graph $G$, the $k$th principal specialization of its ordinary chromatic symmetric function is\n$$\nP_k(G;q)=\\sum_{\\substack{c\\colon V(G)\\to\\{0,\\ldots,k-1\\}\\\\ c\\ \\mathrm{proper}}} q^{\\sum_{v\\in V(G)}c(v)}.\n$$\n\nFor every positive integer $j$, set $\\alpha_j=(5,j,j,4,3)$ and $\\beta_j=(4,j,j,5,3)$. Do both of the following comparisons hold for every $j$?\n$$\nP_2(C_{\\alpha_j};q)\\ne P_2(C_{\\beta_j};q),\\qquad\nP_3(C_{\\alpha_j};q)=P_3(C_{\\beta_j};q).\n$$",
+      "title": "A caterpillar family with equal third and unequal second principal specializations (Bingham et al., Remark 3.11, first question)"
+    },
+    "zh": {
+      "contribution": "对每个正整数 j 比较两棵各有 2j+12 个顶点的毛虫树。参数 j=1 时，两处中间骨架顶点均无附叶。",
+      "credit": "Aram Bingham、Kyle Celano、Patricia Commins、Rosa Orellana、Jianping Pan 和 Mary Claire Simone 在 arXiv:2610.31785v1 提出问题并报告核验到 j=7。TrureTuring 的 BinghamCaterpillarPs3Family.result 证明了对所有正整数 j 的两个关系。",
+      "motivation": "原文第 3.11 注第一问询问，两族给定的五骨架顶点毛虫树，是否对每个正整数参数都有二阶普通主特化不同、三阶普通主特化相同。",
+      "statement": "设 $\\alpha=(a_1,\\ldots,a_\\ell)$ 是首尾部件均至少为 $2$ 的有序整数拆分。以一条有 $\\ell$ 个顶点的路径为骨架，在第 $i$ 个顶点上接 $a_i-1$ 个叶子，得到毛虫树 $C_\\alpha$。有限简单图 $G$ 的普通染色对称函数的第 $k$ 阶主特化为\n$$\nP_k(G;q)=\\sum_{\\substack{c\\colon V(G)\\to\\{0,\\ldots,k-1\\}\\\\ c\\ \\text{为正常着色}}} q^{\\sum_{v\\in V(G)}c(v)}.\n$$\n\n对每个正整数 $j$，令 $\\alpha_j=(5,j,j,4,3)$ 和 $\\beta_j=(4,j,j,5,3)$。是否对每个 $j$ 同时成立？\n$$\nP_2(C_{\\alpha_j};q)\\ne P_2(C_{\\beta_j};q),\\qquad\nP_3(C_{\\alpha_j};q)=P_3(C_{\\beta_j};q).\n$$",
+      "title": "一族三阶主特化相同而二阶主特化不同的毛虫树（Bingham 等，Remark 3.11 第一问）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-094530-BB1D-BinghamCaterpillarPrincipalSpecializationFamily",
+  "review_scope": {
+    "boundary_cases": "For j=1 both interior blocks of size j consist of their spine vertex alone. Colors may be unused, including color 2 in some proper colorings for the third specialization. The one-vertex convention in Definition 2.1 lies outside the two fixed families.",
+    "correspondence": {
+      "conclusion": "For each positive j, the two ordinary second principal specialization polynomials differ and the two ordinary third principal specialization polynomials agree.",
+      "correspondence": "The dependent vertex pairs and symmetrized adjacency give exactly the prescribed finite simple graphs. Polynomial.X powers encode individual proper colorings with their exact weights. Coefficient inclusion from the integers into the complex numbers is injective and reflects both comparisons.",
+      "definitions": "Section 2.1 uses positive composition parts. Definition 2.1 gives a path of spine vertices with a_i−1 attached leaves at position i. Definitions 2.4, 2.7 and 2.9 and equation (2.1) give the sum over proper colorings into the zero-based palette, weighted by the sum of color labels.",
+      "hypotheses": "The fixed five-part compositions share a positive parameter j. Their first parts are 5 and 4 and their last parts are 3, so both satisfy the endpoint and size conditions of Definition 2.1 for every j.",
+      "reviewer": "site-review-ycssIEmoEcw1ad7-dWLrjljplr3AjQr5zcoMni0XXto",
+      "scope": "The proposition is the affirmative answer to the first question of Remark 3.11. The paper's computation through j=7 is finite evidence. TrureTuring supplies the uniform proof. The exhaustive-pairs question is separately numbered in Lean4Human as L4H-20261209-094536-BB1E-BinghamCaterpillarPs3Uniqueness.",
+      "source_statement": "Bingham, Celano, Commins, Orellana, Pan, and Simone, arXiv:2610.31785v1, Section 3.2, Remark 3.11, first question on p. 9, with the two comparisons on pp. 8–9."
+    },
+    "dependencies": "The target uses Mathlib's positive naturals, finite dependent pairs, simple graphs, proper colorings, finite sums and integer polynomials. The correspondence with the paper uses Definition 2.1, equation (2.1) and the injective coefficient inclusion ℤ[q] into ℂ[q].",
+    "domains": "The outer domain is all positive natural numbers. The graph carriers are finite and the two palettes have size 2 and 3. The comparisons take place in Polynomial ℤ with an indeterminate.",
+    "nonvacuity": "Every positive j yields two connected trees on 2j+12 vertices. Alternating colors along the spine and giving each leaf the opposite color supplies proper two-colorings, which also give proper three-palette colorings.",
+    "preparer": "site-publication-0822777df9e573c6ee8fee6f53797569b1ee2a0e",
+    "reviewer": "site-review-ycssIEmoEcw1ad7-dWLrjljplr3AjQr5zcoMni0XXto",
+    "source_sha256": "aa3d98e6a53699c7c1b5cbf1bd15929c009eb05d02dbff2740479de4d520a1cd",
+    "target_digest": "aa59c7c4f09c0706897ee45c719057bd303f8c7352c6f6739be77e25e0827563"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Aram Bingham",
+      "Kyle Celano",
+      "Patricia Commins",
+      "Rosa Orellana",
+      "Jianping Pan",
+      "Mary Claire Simone"
+    ],
+    "locator": "§3.2, Remark 3.11, first question on printed and PDF p. 9, following the definition of the phenomenon on p. 8 and the computation for j ≤ 7 on p. 9. Definition 2.1 on p. 4 defines the caterpillars. Definition 2.9 and equation (2.1) on p. 5 define the specialization.",
+    "path": "README.md",
+    "prior_credit": "Bingham, Celano, Commins, Orellana, Pan, and Simone posed this question in Remark 3.11 and verified the pairs for j ≤ 7. TrureTuring's BinghamCaterpillarPs3Family.result proves both comparisons for every positive j at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "0822777df9e573c6ee8fee6f53797569b1ee2a0e",
+    "sha256": "aa3d98e6a53699c7c1b5cbf1bd15929c009eb05d02dbff2740479de4d520a1cd"
+  },
+  "source_digest": "aa3d98e6a53699c7c1b5cbf1bd15929c009eb05d02dbff2740479de4d520a1cd",
+  "sources": {
+    "README.md": {
+      "sha256": "aa3d98e6a53699c7c1b5cbf1bd15929c009eb05d02dbff2740479de4d520a1cd"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex\nimport Mathlib.Algebra.Polynomial.Basic\nimport Mathlib.Algebra.BigOperators.Group.Finset.Basic\nimport Mathlib.Data.Fintype.Pi\nimport Mathlib.Data.Fintype.Sigma\nimport Mathlib.Data.PNat.Basic\n\nopen scoped BigOperators\n\nabbrev BinghamRemark311.Parts (l : ℕ) := Fin l → ℕ+\n\n/-- The vertex (i, 0) is on the spine. The other vertices in block i are its leaves. -/\nabbrev BinghamRemark311.Vertex {l : ℕ} (a : BinghamRemark311.Parts l) :=\n  (i : Fin l) × Fin (a i).val\n\n/-- The edge list in Definition 2.1 before symmetrizing. -/\ndef BinghamRemark311.edgeRel {l : ℕ} (a : BinghamRemark311.Parts l)\n    (u v : BinghamRemark311.Vertex a) : Prop :=\n  (u.1 = v.1 ∧ u.2.val = 0 ∧ v.2.val ≠ 0) ∨\n  (u.2.val = 0 ∧ v.2.val = 0 ∧ u.1.val + 1 = v.1.val)\n\ndef BinghamRemark311.caterpillar {l : ℕ} (a : BinghamRemark311.Parts l) :\n    SimpleGraph (BinghamRemark311.Vertex a) :=\n  SimpleGraph.fromRel (BinghamRemark311.edgeRel a)\n\n/-- The ordinary principal specialization in equation (2.1). -/\nnoncomputable def BinghamRemark311.ps {V : Type*} [Fintype V] (G : SimpleGraph V) (k : ℕ) :\n    Polynomial ℤ :=\n  ∑ c : G.Coloring (Fin k), Polynomial.X ^ (∑ v : V, (c v).val)\n\ndef BinghamRemark311.alpha (j : ℕ+) : BinghamRemark311.Parts 5 :=\n  fun i => if i.val = 0 then 5 else if i.val = 1 then j else\n    if i.val = 2 then j else if i.val = 3 then 4 else 3\n\ndef BinghamRemark311.beta (j : ℕ+) : BinghamRemark311.Parts 5 :=\n  fun i => if i.val = 0 then 4 else if i.val = 1 then j else\n    if i.val = 2 then j else if i.val = 3 then 5 else 3\n\nopen BinghamRemark311\n\n/-- Bingham et al., arXiv:2610.31785v1, Remark 3.11, first question (p. 9). -/\ndef wishpool_target_prop : Prop :=\n  ∀ j : ℕ+,\n    ps (caterpillar (alpha j)) 2 ≠ ps (caterpillar (beta j)) 2 ∧\n    ps (caterpillar (alpha j)) 3 = ps (caterpillar (beta j)) 3\n",
+    "state": "preparing",
+    "target_digest": "aa59c7c4f09c0706897ee45c719057bd303f8c7352c6f6739be77e25e0827563"
+  },
+  "target_id": "proposition"
+}
