@@ -9,5 +9,38 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-094530-BB1D-BinghamCaterpillarPrincipalSpecializationFamily",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a composition $\\alpha=(a_1,\\ldots,a_\\ell)$ with $a_1,a_\\ell\\ge 2$, let $C_\\alpha$ be the caterpillar formed from a path on $\\ell$ vertices by attaching $a_i-1$ leaves to its $i$th vertex. For a finite simple graph $G$, the $k$th principal specialization of its ordinary chromatic symmetric function is\n$$\nP_k(G;q)=\\sum_{\\substack{c\\colon V(G)\\to\\{0,\\ldots,k-1\\}\\\\ c\\ \\mathrm{proper}}} q^{\\sum_{v\\in V(G)}c(v)}.\n$$\n\nFor every positive integer $j$, set $\\alpha_j=(5,j,j,4,3)$ and $\\beta_j=(4,j,j,5,3)$. Do both of the following comparisons hold for every $j$?\n$$\nP_2(C_{\\alpha_j};q)\\ne P_2(C_{\\beta_j};q),\\qquad\nP_3(C_{\\alpha_j};q)=P_3(C_{\\beta_j};q).\n$$",
+          "title": "A caterpillar family with equal third and unequal second principal specializations (Bingham et al., Remark 3.11, first question)",
+          "value": "The family gives infinitely many pairs of caterpillars for which adding a third available color makes the ordinary principal specialization lose a distinction detected with two colors."
+        },
+        "zh": {
+          "statement": "设 $\\alpha=(a_1,\\ldots,a_\\ell)$ 是首尾部件均至少为 $2$ 的有序整数拆分。以一条有 $\\ell$ 个顶点的路径为骨架，在第 $i$ 个顶点上接 $a_i-1$ 个叶子，得到毛虫树 $C_\\alpha$。有限简单图 $G$ 的普通染色对称函数的第 $k$ 阶主特化为\n$$\nP_k(G;q)=\\sum_{\\substack{c\\colon V(G)\\to\\{0,\\ldots,k-1\\}\\\\ c\\ \\text{为正常着色}}} q^{\\sum_{v\\in V(G)}c(v)}.\n$$\n\n对每个正整数 $j$，令 $\\alpha_j=(5,j,j,4,3)$ 和 $\\beta_j=(4,j,j,5,3)$。是否对每个 $j$ 同时成立？\n$$\nP_2(C_{\\alpha_j};q)\\ne P_2(C_{\\beta_j};q),\\qquad\nP_3(C_{\\alpha_j};q)=P_3(C_{\\beta_j};q).\n$$",
+          "title": "一族三阶主特化相同而二阶主特化不同的毛虫树（Bingham 等，Remark 3.11 第一问）",
+          "value": "这个无穷族说明，增加第三种可用颜色后，普通主特化可能失去两种颜色时已有的区分能力。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Aram Bingham",
+          "Kyle Celano",
+          "Patricia Commins",
+          "Rosa Orellana",
+          "Jianping Pan",
+          "Mary Claire Simone"
+        ],
+        "locator": "§3.2, Remark 3.11, first question on printed and PDF p. 9, following the definition of the phenomenon on p. 8 and the computation for j ≤ 7 on p. 9. Definition 2.1 on p. 4 defines the caterpillars. Definition 2.9 and equation (2.1) on p. 5 define the specialization.",
+        "path": "README.md",
+        "prior_credit": "Bingham, Celano, Commins, Orellana, Pan, and Simone posed this question in Remark 3.11 and verified the pairs for j ≤ 7. TrureTuring's BinghamCaterpillarPs3Family.result proves both comparisons for every positive j at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "0822777df9e573c6ee8fee6f53797569b1ee2a0e",
+        "sha256": "aa3d98e6a53699c7c1b5cbf1bd15929c009eb05d02dbff2740479de4d520a1cd"
+      },
+      "state": "preparing",
+      "target_digest": "aa59c7c4f09c0706897ee45c719057bd303f8c7352c6f6739be77e25e0827563"
+    }
+  }
 }
