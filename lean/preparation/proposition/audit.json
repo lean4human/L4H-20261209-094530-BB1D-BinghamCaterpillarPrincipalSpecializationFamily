@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "A part of size one gives the single zero slot. Both middle blocks are of that form at j=1 and their two spine positions remain present.",
+      "clause": "composition_vertices",
+      "conclusion": "Every spine vertex and attached leaf in Definition 2.1 has exactly one corresponding dependent pair, and each family member has 2j+12 vertices.",
+      "definitions": "The vertex (i,0) corresponds to the paper's v at position i+1. Positive slots 1 through a_i−1 correspond to the attached vertices of that position.",
+      "dependencies": "The dependent pair over Fin l uses the positive natural part to give a finite fiber with the required number of labels.",
+      "hypotheses": "Positive parts are built into Parts. In alpha and beta the end parts are respectively 5 and 3, or 4 and 3, so both exceed one.",
+      "nonvacuity": "The part vectors always have five positive entries, so a spine vertex exists at each index for all j in the domain.",
+      "quantifiers": "Each positive j fixes two vectors of length five and every vertex is indexed by a position and its slot in the corresponding vector.",
+      "scope_and_credit": "Section 2.1 and Definition 2.1 supply the positive composition data and the vertex set. The audited target uses the two specific families of Remark 3.11.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An interior block with a single vertex still has its two consecutive spine neighbors and contributes no pendant edge.",
+      "clause": "caterpillar_adjacency",
+      "conclusion": "The resulting edge set consists exactly of the consecutive spine edges and the pendant edges in Definition 2.1.",
+      "definitions": "The first disjunct joins a spine slot to each positive slot in the same block. The second disjunct joins zero slots at consecutive spine positions.",
+      "dependencies": "The Fin value tests express ordered consecutive indices before SimpleGraph.fromRel supplies the undirected adjacency used by Coloring.",
+      "hypotheses": "The source graphs are simple and undirected. Mathlib's SimpleGraph.fromRel turns the two listed edge cases into a symmetric, loopless relation.",
+      "nonvacuity": "The spine contains four consecutive edges and the end blocks have pendant edges. Every vertex is joined to the same connected spine.",
+      "quantifiers": "Adjacency is defined for every pair of vertices of each of the two graphs at each positive j.",
+      "scope_and_credit": "The exact path and pendant edge list comes from Definition 2.1 on p. 4. The formal relation is a labelled presentation of that graph.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A vertex assigned color zero contributes exponent zero. In the three-color palette the two-colorings are included because surjectivity is unnecessary.",
+      "clause": "ordinary_specialization",
+      "conclusion": "The coefficient in weight d counts precisely the proper colorings of weight d. Mapping coefficients to ℂ gives the paper's polynomial and the map is injective.",
+      "definitions": "A proper coloring assigns unequal labels on every edge. Its monomial is X raised to the sum of the zero-based labels of its vertices.",
+      "dependencies": "The definition uses SimpleGraph.Coloring, its finite enumeration, finite vertex summation and Polynomial.X over the integers.",
+      "hypotheses": "Each graph is finite. The palette for equation (2.1) is the set of integers from zero through k−1 and colors in this set may be unused.",
+      "nonvacuity": "An alternating two-coloring of the spine extended by the opposite color on each leaf contributes a monomial to both palettes.",
+      "quantifiers": "For each graph and each of the two palette sizes, the outer sum includes every proper coloring into Fin k and the exponent includes every vertex.",
+      "scope_and_credit": "Definitions 2.4, 2.7 and 2.9 and equation (2.1) supply the ordinary specialization. Remark 3.11 explicitly writes the invariant using X_G.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The smallest j is one. The paper lists the three-spine base pair separately, and the displayed five-part vectors remain of length five at j=1.",
+      "clause": "positive_parameter_and_families",
+      "conclusion": "The target compares the two five-spine caterpillars for every positive j, with the last part fixed at three in both members.",
+      "definitions": "Reading Fin 5 in increasing order produces the exact vectors (5,j,j,4,3) and (4,j,j,5,3) displayed on p. 9.",
+      "dependencies": "Positive natural numbers and the five finite index values implement the parameter and the explicit vector entries with no extra predicates.",
+      "hypotheses": "Compositions have positive parts and each vector has admissible endpoints. The reported checks through j=7 impose no upper bound on the question.",
+      "nonvacuity": "The domain contains every positive integer, the graphs exist for each of them, and their orders 2j+12 grow without bound.",
+      "quantifiers": "The same j occurs in both middle positions of both vectors, and the target quantifies every j in ℕ+ before imposing both comparisons.",
+      "scope_and_credit": "The six authors give these vectors and report finite verification. The affirmative result for every j is recorded at the fixed TrureTuring declaration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At j=1, the two polynomials are X^6+X^8 and 2X^7. The same coefficient witness gives inequality at this first parameter value.",
+      "clause": "second_specialization_inequality",
+      "conclusion": "The first conjunct states P₂(C_alpha;q) ≠ P₂(C_beta;q). The upstream proof uses coefficients one and zero at degree j+5.",
+      "definitions": "The numeral 2 selects colors zero and one. Lean's inequality is the inequality of the two formal polynomials over ℤ.",
+      "dependencies": "Equation (2.1) identifies the specialization and the injective coefficient map preserves the inequality. Upstream ps2_ne provides this conjunct.",
+      "hypotheses": "Both graphs are the fixed caterpillars for that j. They are connected trees, and their proper two-colorings are the two alternating spine assignments extended to the leaves.",
+      "nonvacuity": "Both coloring sets have two elements, so the first conjunct compares two nonzero polynomials with different weight distributions.",
+      "quantifiers": "At each positive j, the first conjunct compares the two polynomials computed on exactly the same two-color palette.",
+      "scope_and_credit": "The sign of the two-color comparison follows the formula in Remark 3.11 on pp. 8–9. TrureTuring proves the inequality uniformly in the parameter.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The leaf weight for a block of size one uses the zeroth power, so the j=1 specialization sum works with the two empty sets of interior leaves.",
+      "clause": "third_specialization_equality",
+      "conclusion": "The second conjunct states P₃(C_alpha;q) = P₃(C_beta;q). It is required simultaneously with the second-specialization inequality.",
+      "definitions": "The numeral 3 selects colors zero, one and two. Equality compares complete ordinary specialization polynomials with the color-use counts summed together.",
+      "dependencies": "Equation (2.1) and injective coefficient extension identify the equality. The fixed upstream ps3_equal instantiates diagonal_identity with both middle weights equal to the weight for j.",
+      "hypotheses": "Both middle blocks have size j and therefore the same color-dependent block weights in each member. Both coloring sums use the paper's weight convention.",
+      "nonvacuity": "Proper two-colorings remain available inside the three-color palette, and the polynomial also sums all proper assignments that use the third color.",
+      "quantifiers": "The second conjunct uses every positive j in the same universal binder and both polynomials use a palette of exactly three available colors.",
+      "scope_and_credit": "The equality is the ordinary comparison in the first question of Remark 3.11. The upstream result joins it to the inequality and leaves the separately recorded exhaustiveness question to its own declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "be23bcd0819499ee505fe20258e91b52624f7374fb3e130b69fdc49b83db4a95",
+  "repository": "lean4human/L4H-20261209-094530-BB1D-BinghamCaterpillarPrincipalSpecializationFamily",
+  "reviewer_operation": "site-review-ycssIEmoEcw1ad7-dWLrjljplr3AjQr5zcoMni0XXto",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Remark 3.11 on pp. 8–9 identifies the phenomenon by ordinary second-specialization inequality and ordinary third-specialization equality. Its first question on p. 9 fixes the two five-part compositions and asks for all j. Positive parts are required by Section 2.1. Definition 2.1 supplies the graph and is applicable to every member of both families because both endpoints are at least two. Definitions 2.4, 2.7 and 2.9 and equation (2.1) identify the invariant with the proper-coloring weight sum on the zero-based palette. The clauses cover both sides of the conjunction at each positive j, including j=1, and the injective coefficient inclusion handles equality and inequality. The paper checks through j=7. TrureTuring proves the unbounded first question at the pinned declaration. The following sentence asks the independent exhaustive-pairs question over other compositions as well, with the base pair among the known examples.",
+  "source_digest": "aa3d98e6a53699c7c1b5cbf1bd15929c009eb05d02dbff2740479de4d520a1cd",
+  "target_id": "proposition"
+}

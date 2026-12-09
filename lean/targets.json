@@ -24,6 +24,30 @@
           "value": "这个无穷族说明，增加第三种可用颜色后，普通主特化可能失去两种颜色时已有的区分能力。"
         }
       },
+      "review": {
+        "boundary_cases": "For j=1 both interior blocks of size j consist of their spine vertex alone. Colors may be unused, including color 2 in some proper colorings for the third specialization. The one-vertex convention in Definition 2.1 lies outside the two fixed families.",
+        "correspondence": {
+          "conclusion": "For each positive j, the two ordinary second principal specialization polynomials differ and the two ordinary third principal specialization polynomials agree.",
+          "correspondence": "The dependent vertex pairs and symmetrized adjacency give exactly the prescribed finite simple graphs. Polynomial.X powers encode individual proper colorings with their exact weights. Coefficient inclusion from the integers into the complex numbers is injective and reflects both comparisons.",
+          "definitions": "Section 2.1 uses positive composition parts. Definition 2.1 gives a path of spine vertices with a_i−1 attached leaves at position i. Definitions 2.4, 2.7 and 2.9 and equation (2.1) give the sum over proper colorings into the zero-based palette, weighted by the sum of color labels.",
+          "hypotheses": "The fixed five-part compositions share a positive parameter j. Their first parts are 5 and 4 and their last parts are 3, so both satisfy the endpoint and size conditions of Definition 2.1 for every j.",
+          "reviewer": "site-review-ycssIEmoEcw1ad7-dWLrjljplr3AjQr5zcoMni0XXto",
+          "scope": "The proposition is the affirmative answer to the first question of Remark 3.11. The paper's computation through j=7 is finite evidence. TrureTuring supplies the uniform proof. The exhaustive-pairs question is separately numbered in Lean4Human as L4H-20261209-094536-BB1E-BinghamCaterpillarPs3Uniqueness.",
+          "source_statement": "Bingham, Celano, Commins, Orellana, Pan, and Simone, arXiv:2610.31785v1, Section 3.2, Remark 3.11, first question on p. 9, with the two comparisons on pp. 8–9."
+        },
+        "dependencies": "The target uses Mathlib's positive naturals, finite dependent pairs, simple graphs, proper colorings, finite sums and integer polynomials. The correspondence with the paper uses Definition 2.1, equation (2.1) and the injective coefficient inclusion ℤ[q] into ℂ[q].",
+        "domains": "The outer domain is all positive natural numbers. The graph carriers are finite and the two palettes have size 2 and 3. The comparisons take place in Polynomial ℤ with an indeterminate.",
+        "evidence": {
+          "audit_sha256": "017464913a4140b2fcae4817c7841fd3cc2f9b19487bdfbfd967341e2aaf6fe6",
+          "owner_pull_request": 1,
+          "proposal_sha256": "be23bcd0819499ee505fe20258e91b52624f7374fb3e130b69fdc49b83db4a95"
+        },
+        "nonvacuity": "Every positive j yields two connected trees on 2j+12 vertices. Alternating colors along the spine and giving each leaf the opposite color supplies proper two-colorings, which also give proper three-palette colorings.",
+        "preparer": "site-publication-0822777df9e573c6ee8fee6f53797569b1ee2a0e",
+        "reviewer": "site-review-ycssIEmoEcw1ad7-dWLrjljplr3AjQr5zcoMni0XXto",
+        "source_sha256": "aa3d98e6a53699c7c1b5cbf1bd15929c009eb05d02dbff2740479de4d520a1cd",
+        "target_digest": "aa59c7c4f09c0706897ee45c719057bd303f8c7352c6f6739be77e25e0827563"
+      },
       "source": {
         "authors": [
           "Aram Bingham",
@@ -39,7 +63,7 @@
         "revision": "0822777df9e573c6ee8fee6f53797569b1ee2a0e",
         "sha256": "aa3d98e6a53699c7c1b5cbf1bd15929c009eb05d02dbff2740479de4d520a1cd"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "aa59c7c4f09c0706897ee45c719057bd303f8c7352c6f6739be77e25e0827563"
     }
   }
